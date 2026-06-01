@@ -19,6 +19,16 @@ import { RoleModule } from './modules/roles/role.module';
 import { AuditModule } from './modules/audit/audit.module';
 import { NotificationModule } from './modules/notifications/notification.module';
 import { FileModule } from './modules/files/file.module';
+import { ProductsModule } from './modules/products/products.module';
+import { WarehouseModule } from './modules/warehouse/warehouse.module';
+import { PosModule } from './modules/pos/pos.module';
+import { CrmModule } from './modules/crm/crm.module';
+import { PurchasingModule } from './modules/purchasing/purchasing.module';
+import { FinanceModule } from './modules/finance/finance.module';
+import { ManufacturingModule } from './modules/manufacturing/manufacturing.module';
+import { HrModule } from './modules/hr/hr.module';
+import { AnalyticsModule } from './modules/analytics/analytics.module';
+import { IntegrationsModule } from './modules/integrations/integrations.module';
 
 @Module({
   imports: [
@@ -53,6 +63,7 @@ import { FileModule } from './modules/files/file.module';
 
     ScheduleModule.forRoot(),
 
+    // Core modules
     TenantModule,
     AuthModule,
     UserModule,
@@ -60,6 +71,18 @@ import { FileModule } from './modules/files/file.module';
     AuditModule,
     NotificationModule,
     FileModule,
+
+    // Business domain modules
+    ProductsModule,
+    WarehouseModule,
+    PosModule,
+    CrmModule,
+    PurchasingModule,
+    FinanceModule,
+    ManufacturingModule,
+    HrModule,
+    AnalyticsModule,
+    IntegrationsModule,
   ],
   controllers: [],
   providers: [],

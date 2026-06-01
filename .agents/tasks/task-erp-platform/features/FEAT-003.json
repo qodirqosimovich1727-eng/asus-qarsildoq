@@ -2,7 +2,7 @@
   "id": "FEAT-003",
   "type": "feat",
   "description": "Implement all business domain modules: Warehouse/WMS, Products/Inventory, POS/Retail, CRM, Purchasing, Finance, Manufacturing, and HR. Each module follows the established NestJS module pattern with entities, services, controllers, and DTOs.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create erp/backend/src/modules/products/ with: product.entity.ts (id, tenant_id, name, sku, barcode, description, category_id, unit, price, cost_price, tax_rate, images, attributes JSONB, is_active, min_stock, max_stock), product-category.entity.ts, product-variant.entity.ts, product.module.ts, product.service.ts, product.controller.ts, dto/create-product.dto.ts, dto/update-product.dto.ts, dto/product-filter.dto.ts",
     "Create erp/backend/src/modules/warehouse/ with: warehouse.entity.ts (id, tenant_id, name, address, type, is_default, manager_id), stock.entity.ts (id, tenant_id, product_id, warehouse_id, quantity, reserved_quantity, batch_number, serial_number, expiry_date), inventory-movement.entity.ts (id, tenant_id, type [in/out/transfer], product_id, from_warehouse_id, to_warehouse_id, quantity, reason, reference_id, reference_type), warehouse.module.ts, warehouse.service.ts, stock.service.ts, inventory.service.ts, warehouse.controller.ts, stock.controller.ts",
