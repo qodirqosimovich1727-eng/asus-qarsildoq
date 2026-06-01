@@ -34,22 +34,24 @@ export class WarehouseService {
     });
   }
 
-  async findById(id: string): Promise<WarehouseEntity> {
-    const warehouse = await this.warehouseRepository.findOne({ where: { id } });
+  async findById(id: string, tenantId: string): Promise<WarehouseEntity> {
+    const warehouse = await this.warehouseRepository.findOne({
+      where: { id, tenant_id: tenantId },
+    });
     if (!warehouse) {
       throw new NotFoundException(`Warehouse with ID "${id}" not found`);
     }
     return warehouse;
   }
 
-  async update(id: string, dto: Partial<CreateWarehouseDto>): Promise<WarehouseEntity> {
-    const warehouse = await this.findById(id);
+  async update(id: string, tenantId: string, dto: Partial<CreateWarehouseDto>): Promise<WarehouseEntity> {
+    const warehouse = await this.findById(id, tenantId);
     Object.assign(warehouse, dto);
     return this.warehouseRepository.save(warehouse);
   }
 
-  async delete(id: string): Promise<void> {
-    const warehouse = await this.findById(id);
+  async delete(id: string, tenantId: string): Promise<void> {
+    const warehouse = await this.findById(id, tenantId);
     await this.warehouseRepository.softRemove(warehouse);
   }
 }

@@ -36,22 +36,24 @@ export class LeadService {
     return { data, total };
   }
 
-  async findById(id: string): Promise<LeadEntity> {
-    const lead = await this.leadRepository.findOne({ where: { id } });
+  async findById(id: string, tenantId: string): Promise<LeadEntity> {
+    const lead = await this.leadRepository.findOne({
+      where: { id, tenant_id: tenantId },
+    });
     if (!lead) {
       throw new NotFoundException(`Lead with ID "${id}" not found`);
     }
     return lead;
   }
 
-  async update(id: string, dto: Partial<CreateLeadDto>): Promise<LeadEntity> {
-    const lead = await this.findById(id);
+  async update(id: string, tenantId: string, dto: Partial<CreateLeadDto>): Promise<LeadEntity> {
+    const lead = await this.findById(id, tenantId);
     Object.assign(lead, dto);
     return this.leadRepository.save(lead);
   }
 
-  async moveStage(id: string, dto: MoveLeadStageDto): Promise<LeadEntity> {
-    const lead = await this.findById(id);
+  async moveStage(id: string, tenantId: string, dto: MoveLeadStageDto): Promise<LeadEntity> {
+    const lead = await this.findById(id, tenantId);
     lead.stage = dto.stage;
     if (dto.stage === LeadStage.LOST && dto.lost_reason) {
       lead.lost_reason = dto.lost_reason;
@@ -59,14 +61,14 @@ export class LeadService {
     return this.leadRepository.save(lead);
   }
 
-  async assign(id: string, userId: string): Promise<LeadEntity> {
-    const lead = await this.findById(id);
+  async assign(id: string, tenantId: string, userId: string): Promise<LeadEntity> {
+    const lead = await this.findById(id, tenantId);
     lead.assigned_to = userId;
     return this.leadRepository.save(lead);
   }
 
-  async delete(id: string): Promise<void> {
-    const lead = await this.findById(id);
+  async delete(id: string, tenantId: string): Promise<void> {
+    const lead = await this.findById(id, tenantId);
     await this.leadRepository.softRemove(lead);
   }
 

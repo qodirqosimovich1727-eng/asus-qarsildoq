@@ -39,9 +39,9 @@ export class DebtService {
     });
   }
 
-  async findById(id: string): Promise<DebtEntity> {
+  async findById(id: string, tenantId: string): Promise<DebtEntity> {
     const debt = await this.debtRepository.findOne({
-      where: { id },
+      where: { id, tenant_id: tenantId },
       relations: ['payments'],
     });
     if (!debt) {
@@ -51,7 +51,7 @@ export class DebtService {
   }
 
   async recordPayment(dto: RecordDebtPaymentDto): Promise<DebtPaymentEntity> {
-    const debt = await this.findById(dto.debt_id);
+    const debt = await this.findById(dto.debt_id, dto.tenant_id);
 
     if (dto.amount > Number(debt.remaining_amount)) {
       throw new BadRequestException('Payment amount exceeds remaining debt');

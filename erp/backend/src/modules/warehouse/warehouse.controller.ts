@@ -52,8 +52,11 @@ export class WarehouseController {
 
   @Get(':id')
   @ApiOperation({ summary: 'Get warehouse by ID' })
-  async findById(@Param('id', ParseUUIDPipe) id: string) {
-    return this.warehouseService.findById(id);
+  async findById(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.warehouseService.findById(id, tenantId);
   }
 
   @Put(':id')
@@ -61,15 +64,19 @@ export class WarehouseController {
   async update(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: Partial<CreateWarehouseDto>,
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.warehouseService.update(id, dto);
+    return this.warehouseService.update(id, tenantId, dto);
   }
 
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Delete warehouse' })
-  async delete(@Param('id', ParseUUIDPipe) id: string) {
-    await this.warehouseService.delete(id);
+  async delete(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    await this.warehouseService.delete(id, tenantId);
   }
 
   @Get(':id/stock')

@@ -53,9 +53,10 @@ export class FileController {
   @ApiOperation({ summary: 'Download a file' })
   async download(
     @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
     @Res({ passthrough: true }) response: Response,
   ): Promise<StreamableFile> {
-    const { stream, file } = await this.fileService.download(id);
+    const { stream, file } = await this.fileService.download(id, tenantId);
 
     response.set({
       'Content-Type': file.mime_type,
@@ -67,21 +68,30 @@ export class FileController {
 
   @Get(':id/presigned-url')
   @ApiOperation({ summary: 'Get presigned URL for a file' })
-  async getPresignedUrl(@Param('id', ParseUUIDPipe) id: string) {
-    const url = await this.fileService.generatePresignedUrl(id);
+  async getPresignedUrl(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    const url = await this.fileService.generatePresignedUrl(id, tenantId);
     return { url };
   }
 
   @Get(':id/metadata')
   @ApiOperation({ summary: 'Get file metadata' })
-  async getMetadata(@Param('id', ParseUUIDPipe) id: string) {
-    return this.fileService.findById(id);
+  async getMetadata(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.fileService.findById(id, tenantId);
   }
 
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Delete a file' })
-  async delete(@Param('id', ParseUUIDPipe) id: string) {
-    await this.fileService.delete(id);
+  async delete(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    await this.fileService.delete(id, tenantId);
   }
 }

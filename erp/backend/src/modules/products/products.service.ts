@@ -81,9 +81,9 @@ export class ProductsService {
     return { data, total };
   }
 
-  async findById(id: string): Promise<ProductEntity> {
+  async findById(id: string, tenantId: string): Promise<ProductEntity> {
     const product = await this.productRepository.findOne({
-      where: { id },
+      where: { id, tenant_id: tenantId },
       relations: ['category', 'variants'],
     });
     if (!product) {
@@ -106,14 +106,14 @@ export class ProductsService {
     });
   }
 
-  async update(id: string, dto: UpdateProductDto): Promise<ProductEntity> {
-    const product = await this.findById(id);
+  async update(id: string, dto: UpdateProductDto, tenantId?: string): Promise<ProductEntity> {
+    const product = await this.findById(id, tenantId || dto.tenant_id);
     Object.assign(product, dto);
     return this.productRepository.save(product);
   }
 
-  async delete(id: string): Promise<void> {
-    const product = await this.findById(id);
+  async delete(id: string, tenantId: string): Promise<void> {
+    const product = await this.findById(id, tenantId);
     await this.productRepository.softRemove(product);
   }
 

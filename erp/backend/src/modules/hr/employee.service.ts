@@ -45,9 +45,9 @@ export class EmployeeService {
     return { data, total };
   }
 
-  async findById(id: string): Promise<EmployeeEntity> {
+  async findById(id: string, tenantId: string): Promise<EmployeeEntity> {
     const employee = await this.employeeRepository.findOne({
-      where: { id },
+      where: { id, tenant_id: tenantId },
       relations: ['department'],
     });
     if (!employee) {
@@ -56,14 +56,14 @@ export class EmployeeService {
     return employee;
   }
 
-  async update(id: string, dto: Partial<CreateEmployeeDto>): Promise<EmployeeEntity> {
-    const employee = await this.findById(id);
+  async update(id: string, tenantId: string, dto: Partial<CreateEmployeeDto>): Promise<EmployeeEntity> {
+    const employee = await this.findById(id, tenantId);
     Object.assign(employee, dto);
     return this.employeeRepository.save(employee);
   }
 
-  async delete(id: string): Promise<void> {
-    const employee = await this.findById(id);
+  async delete(id: string, tenantId: string): Promise<void> {
+    const employee = await this.findById(id, tenantId);
     await this.employeeRepository.softRemove(employee);
   }
 

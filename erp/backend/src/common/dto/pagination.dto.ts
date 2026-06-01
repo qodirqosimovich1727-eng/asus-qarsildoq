@@ -1,4 +1,4 @@
-import { IsOptional, IsPositive, IsInt, IsString, IsIn, Min, Max } from 'class-validator';
+import { IsOptional, IsPositive, IsInt, IsString, IsIn, Min, Max, Matches } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiPropertyOptional } from '@nestjs/swagger';
 
@@ -23,6 +23,9 @@ export class PaginationDto {
   @ApiPropertyOptional({ default: 'created_at' })
   @IsOptional()
   @IsString()
+  @Matches(/^[a-zA-Z_]+$/, {
+    message: 'sortBy must contain only letters and underscores',
+  })
   sortBy: string = 'created_at';
 
   @ApiPropertyOptional({ enum: ['ASC', 'DESC'], default: 'DESC' })

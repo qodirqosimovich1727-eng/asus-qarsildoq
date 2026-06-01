@@ -53,8 +53,11 @@ export class FinanceController {
 
   @Get('accounts/:id')
   @ApiOperation({ summary: 'Get account by ID' })
-  async findAccountById(@Param('id', ParseUUIDPipe) id: string) {
-    return this.accountService.findById(id);
+  async findAccountById(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.accountService.findById(id, tenantId);
   }
 
   @Put('accounts/:id')
@@ -62,15 +65,19 @@ export class FinanceController {
   async updateAccount(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: Partial<CreateAccountDto>,
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.accountService.update(id, dto);
+    return this.accountService.update(id, tenantId, dto);
   }
 
   @Delete('accounts/:id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Delete account' })
-  async deleteAccount(@Param('id', ParseUUIDPipe) id: string) {
-    await this.accountService.delete(id);
+  async deleteAccount(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    await this.accountService.delete(id, tenantId);
   }
 
   // Transaction endpoints

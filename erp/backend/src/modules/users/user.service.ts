@@ -77,8 +77,10 @@ export class UserService {
     return { data, total };
   }
 
-  async findById(id: string): Promise<UserEntity> {
-    const user = await this.userRepository.findOne({ where: { id } });
+  async findById(id: string, tenantId?: string): Promise<UserEntity> {
+    const where: any = { id };
+    if (tenantId) where.tenant_id = tenantId;
+    const user = await this.userRepository.findOne({ where });
     if (!user) {
       throw new NotFoundException(`User with ID "${id}" not found`);
     }
@@ -89,8 +91,8 @@ export class UserService {
     return this.userRepository.findOne({ where: { email } });
   }
 
-  async update(id: string, updateUserDto: UpdateUserDto): Promise<UserEntity> {
-    const user = await this.findById(id);
+  async update(id: string, updateUserDto: UpdateUserDto, tenantId?: string): Promise<UserEntity> {
+    const user = await this.findById(id, tenantId);
     Object.assign(user, updateUserDto);
     return this.userRepository.save(user);
   }
@@ -130,8 +132,8 @@ export class UserService {
     });
   }
 
-  async delete(id: string): Promise<void> {
-    const user = await this.findById(id);
+  async delete(id: string, tenantId?: string): Promise<void> {
+    const user = await this.findById(id, tenantId);
     await this.userRepository.softRemove(user);
   }
 }

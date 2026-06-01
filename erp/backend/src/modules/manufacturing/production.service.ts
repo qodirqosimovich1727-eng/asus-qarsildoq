@@ -66,9 +66,11 @@ export class ProductionService {
     });
   }
 
-  async findById(id: string): Promise<ProductionOrderEntity> {
+  async findById(id: string, tenantId?: string): Promise<ProductionOrderEntity> {
+    const where: any = { id };
+    if (tenantId) where.tenant_id = tenantId;
     const order = await this.orderRepository.findOne({
-      where: { id },
+      where,
       relations: ['bom', 'stages'],
     });
     if (!order) {

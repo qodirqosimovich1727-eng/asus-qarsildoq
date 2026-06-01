@@ -48,8 +48,11 @@ export class ManufacturingController {
 
   @Get('boms/:id')
   @ApiOperation({ summary: 'Get BOM by ID' })
-  async findBomById(@Param('id', ParseUUIDPipe) id: string) {
-    return this.bomService.findById(id);
+  async findBomById(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.bomService.findById(id, tenantId);
   }
 
   @Put('boms/:id')
@@ -57,15 +60,19 @@ export class ManufacturingController {
   async updateBom(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: Partial<CreateBomDto>,
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.bomService.update(id, dto);
+    return this.bomService.update(id, tenantId, dto);
   }
 
   @Delete('boms/:id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Delete BOM' })
-  async deleteBom(@Param('id', ParseUUIDPipe) id: string) {
-    await this.bomService.delete(id);
+  async deleteBom(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    await this.bomService.delete(id, tenantId);
   }
 
   @Get('boms/:id/cost')
@@ -94,8 +101,11 @@ export class ManufacturingController {
 
   @Get('orders/:id')
   @ApiOperation({ summary: 'Get production order by ID' })
-  async findOrderById(@Param('id', ParseUUIDPipe) id: string) {
-    return this.productionService.findById(id);
+  async findOrderById(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.productionService.findById(id, tenantId);
   }
 
   @Post('orders/:id/start')

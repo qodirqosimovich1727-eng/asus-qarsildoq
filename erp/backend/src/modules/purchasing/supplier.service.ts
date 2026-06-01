@@ -34,22 +34,24 @@ export class SupplierService {
     });
   }
 
-  async findById(id: string): Promise<SupplierEntity> {
-    const supplier = await this.supplierRepository.findOne({ where: { id } });
+  async findById(id: string, tenantId: string): Promise<SupplierEntity> {
+    const supplier = await this.supplierRepository.findOne({
+      where: { id, tenant_id: tenantId },
+    });
     if (!supplier) {
       throw new NotFoundException(`Supplier with ID "${id}" not found`);
     }
     return supplier;
   }
 
-  async update(id: string, dto: Partial<CreateSupplierDto>): Promise<SupplierEntity> {
-    const supplier = await this.findById(id);
+  async update(id: string, tenantId: string, dto: Partial<CreateSupplierDto>): Promise<SupplierEntity> {
+    const supplier = await this.findById(id, tenantId);
     Object.assign(supplier, dto);
     return this.supplierRepository.save(supplier);
   }
 
-  async delete(id: string): Promise<void> {
-    const supplier = await this.findById(id);
+  async delete(id: string, tenantId: string): Promise<void> {
+    const supplier = await this.findById(id, tenantId);
     await this.supplierRepository.softRemove(supplier);
   }
 

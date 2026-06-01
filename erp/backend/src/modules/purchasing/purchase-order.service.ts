@@ -90,9 +90,11 @@ export class PurchaseOrderService {
     });
   }
 
-  async findById(id: string): Promise<PurchaseOrderEntity> {
+  async findById(id: string, tenantId?: string): Promise<PurchaseOrderEntity> {
+    const where: any = { id };
+    if (tenantId) where.tenant_id = tenantId;
     const order = await this.orderRepository.findOne({
-      where: { id },
+      where,
       relations: ['supplier', 'items'],
     });
     if (!order) {
@@ -101,8 +103,8 @@ export class PurchaseOrderService {
     return order;
   }
 
-  async approve(id: string, approvedBy: string): Promise<PurchaseOrderEntity> {
-    const order = await this.findById(id);
+  async approve(id: string, approvedBy: string, tenantId?: string): Promise<PurchaseOrderEntity> {
+    const order = await this.findById(id, tenantId);
     if (order.status !== PurchaseOrderStatus.DRAFT) {
       throw new BadRequestException('Only draft orders can be approved');
     }
@@ -113,7 +115,7 @@ export class PurchaseOrderService {
   }
 
   async receiveItems(id: string, dto: ReceiveItemsDto): Promise<PurchaseOrderEntity> {
-    const order = await this.findById(id);
+    const order = await this.findById(id, dto.tenant_id);
 
     if (
       order.status !== PurchaseOrderStatus.SENT &&
@@ -133,7 +135,7 @@ export class PurchaseOrderService {
       await this.itemRepository.save(orderItem);
     }
 
-    const updatedOrder = await this.findById(id);
+    const updatedOrder = await this.findById(id, dto.tenant_id);
     const allReceived = updatedOrder.items.every(
       (item) => Number(item.quantity_received) >= Number(item.quantity_ordered),
     );
@@ -149,8 +151,8 @@ export class PurchaseOrderService {
     return this.orderRepository.save(updatedOrder);
   }
 
-  async cancel(id: string): Promise<PurchaseOrderEntity> {
-    const order = await this.findById(id);
+  async cancel(id: string, tenantId?: string): Promise<PurchaseOrderEntity> {
+    const order = await this.findById(id, tenantId);
     if (order.status === PurchaseOrderStatus.RECEIVED) {
       throw new BadRequestException('Cannot cancel a fully received order');
     }

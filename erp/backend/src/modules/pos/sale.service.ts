@@ -195,9 +195,11 @@ export class SaleService {
     return { data, total };
   }
 
-  async findById(id: string): Promise<SaleEntity> {
+  async findById(id: string, tenantId?: string): Promise<SaleEntity> {
+    const where: any = { id };
+    if (tenantId) where.tenant_id = tenantId;
     const sale = await this.saleRepository.findOne({
-      where: { id },
+      where,
       relations: ['items', 'session'],
     });
     if (!sale) {
@@ -253,11 +255,11 @@ export class SaleService {
     };
   }
 
-  async generateReceipt(saleId: string): Promise<{
+  async generateReceipt(saleId: string, tenantId?: string): Promise<{
     sale: SaleEntity;
     receipt_text: string;
   }> {
-    const sale = await this.findById(saleId);
+    const sale = await this.findById(saleId, tenantId);
     const lines: string[] = [];
     lines.push(`Receipt #${sale.receipt_number}`);
     lines.push(`Date: ${sale.completed_at.toISOString()}`);
@@ -281,14 +283,26 @@ export class SaleService {
   }
 
   private async generateReceiptNumber(tenantId: string): Promise<string> {
-    const count = await this.saleRepository.count({ where: { tenant_id: tenantId } });
-    const number = (count + 1).toString().padStart(8, '0');
-    return `RCP-${number}`;
+    const result = await this.saleRepository.query(
+      `SELECT COALESCE(MAX(CAST(SUBSTRING(receipt_number FROM 5) AS INTEGER)), 0) + 1 AS next_num
+       FROM sales
+       WHERE tenant_id = $1
+       FOR UPDATE`,
+      [tenantId],
+    );
+    const nextNum = result[0]?.next_num || 1;
+    return `RCP-${nextNum.toString().padStart(8, '0')}`;
   }
 
   private async generateReturnNumber(tenantId: string): Promise<string> {
-    const count = await this.returnRepository.count({ where: { tenant_id: tenantId } });
-    const number = (count + 1).toString().padStart(8, '0');
-    return `RET-${number}`;
+    const result = await this.returnRepository.query(
+      `SELECT COALESCE(MAX(CAST(SUBSTRING(return_number FROM 5) AS INTEGER)), 0) + 1 AS next_num
+       FROM sale_returns
+       WHERE tenant_id = $1
+       FOR UPDATE`,
+      [tenantId],
+    );
+    const nextNum = result[0]?.next_num || 1;
+    return `RET-${nextNum.toString().padStart(8, '0')}`;
   }
 }

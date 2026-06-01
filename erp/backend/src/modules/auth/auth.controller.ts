@@ -6,6 +6,7 @@ import {
   HttpStatus,
   UseGuards,
   Req,
+  Headers,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { AuthService } from './auth.service';
@@ -50,8 +51,12 @@ export class AuthController {
   @ApiBearerAuth()
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Logout and invalidate tokens' })
-  async logout(@CurrentUser() user: UserPayload) {
-    await this.authService.logout(user.id);
+  async logout(
+    @CurrentUser() user: UserPayload,
+    @Headers('authorization') authHeader: string,
+  ) {
+    const token = authHeader?.replace('Bearer ', '') || undefined;
+    await this.authService.logout(user.id, token);
     return { message: 'Logged out successfully' };
   }
 

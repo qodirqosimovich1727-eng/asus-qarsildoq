@@ -50,8 +50,11 @@ export class PurchasingController {
 
   @Get('suppliers/:id')
   @ApiOperation({ summary: 'Get supplier by ID' })
-  async findSupplierById(@Param('id', ParseUUIDPipe) id: string) {
-    return this.supplierService.findById(id);
+  async findSupplierById(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.supplierService.findById(id, tenantId);
   }
 
   @Put('suppliers/:id')
@@ -59,15 +62,19 @@ export class PurchasingController {
   async updateSupplier(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: Partial<CreateSupplierDto>,
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.supplierService.update(id, dto);
+    return this.supplierService.update(id, tenantId, dto);
   }
 
   @Delete('suppliers/:id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Delete supplier' })
-  async deleteSupplier(@Param('id', ParseUUIDPipe) id: string) {
-    await this.supplierService.delete(id);
+  async deleteSupplier(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    await this.supplierService.delete(id, tenantId);
   }
 
   // Purchase Order endpoints
@@ -91,8 +98,11 @@ export class PurchasingController {
 
   @Get('orders/:id')
   @ApiOperation({ summary: 'Get purchase order by ID' })
-  async findOrderById(@Param('id', ParseUUIDPipe) id: string) {
-    return this.orderService.findById(id);
+  async findOrderById(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.orderService.findById(id, tenantId);
   }
 
   @Post('orders/:id/approve')
@@ -119,8 +129,11 @@ export class PurchasingController {
 
   @Post('orders/:id/cancel')
   @ApiOperation({ summary: 'Cancel a purchase order' })
-  async cancelOrder(@Param('id', ParseUUIDPipe) id: string) {
-    return this.orderService.cancel(id);
+  async cancelOrder(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.orderService.cancel(id, tenantId);
   }
 
   @Get('suggestions')

@@ -35,29 +35,31 @@ export class TaskService {
     return { data, total };
   }
 
-  async findById(id: string): Promise<CrmTaskEntity> {
-    const task = await this.taskRepository.findOne({ where: { id } });
+  async findById(id: string, tenantId: string): Promise<CrmTaskEntity> {
+    const task = await this.taskRepository.findOne({
+      where: { id, tenant_id: tenantId },
+    });
     if (!task) {
       throw new NotFoundException(`Task with ID "${id}" not found`);
     }
     return task;
   }
 
-  async update(id: string, dto: Partial<CreateTaskDto>): Promise<CrmTaskEntity> {
-    const task = await this.findById(id);
+  async update(id: string, tenantId: string, dto: Partial<CreateTaskDto>): Promise<CrmTaskEntity> {
+    const task = await this.findById(id, tenantId);
     Object.assign(task, dto);
     return this.taskRepository.save(task);
   }
 
-  async complete(id: string): Promise<CrmTaskEntity> {
-    const task = await this.findById(id);
+  async complete(id: string, tenantId: string): Promise<CrmTaskEntity> {
+    const task = await this.findById(id, tenantId);
     task.status = TaskStatus.COMPLETED;
     task.completed_at = new Date();
     return this.taskRepository.save(task);
   }
 
-  async delete(id: string): Promise<void> {
-    const task = await this.findById(id);
+  async delete(id: string, tenantId: string): Promise<void> {
+    const task = await this.findById(id, tenantId);
     await this.taskRepository.softRemove(task);
   }
 

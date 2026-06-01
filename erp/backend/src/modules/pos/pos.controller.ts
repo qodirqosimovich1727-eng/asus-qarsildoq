@@ -79,8 +79,11 @@ export class PosController {
 
   @Get('sales/:id')
   @ApiOperation({ summary: 'Get sale by ID' })
-  async findSaleById(@Param('id', ParseUUIDPipe) id: string) {
-    return this.saleService.findById(id);
+  async findSaleById(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.saleService.findById(id, tenantId);
   }
 
   @Post('sales/:id/return')
@@ -109,7 +112,10 @@ export class PosController {
 
   @Get('sales/:id/receipt')
   @ApiOperation({ summary: 'Generate receipt for a sale' })
-  async generateReceipt(@Param('id', ParseUUIDPipe) id: string) {
-    return this.saleService.generateReceipt(id);
+  async generateReceipt(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.saleService.generateReceipt(id, tenantId);
   }
 }

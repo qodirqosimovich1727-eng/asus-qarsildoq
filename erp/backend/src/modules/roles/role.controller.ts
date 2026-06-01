@@ -49,8 +49,11 @@ export class RoleController {
 
   @Get(':id')
   @ApiOperation({ summary: 'Get role by ID' })
-  async findById(@Param('id', ParseUUIDPipe) id: string) {
-    return this.roleService.findById(id);
+  async findById(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.roleService.findById(id, tenantId);
   }
 
   @Put(':id')
@@ -59,8 +62,9 @@ export class RoleController {
   async update(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() updateRoleDto: UpdateRoleDto,
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.roleService.update(id, updateRoleDto);
+    return this.roleService.update(id, updateRoleDto, tenantId);
   }
 
   @Post('assign')
@@ -74,7 +78,10 @@ export class RoleController {
   @Roles('admin')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Delete role' })
-  async delete(@Param('id', ParseUUIDPipe) id: string) {
-    await this.roleService.delete(id);
+  async delete(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    await this.roleService.delete(id, tenantId);
   }
 }

@@ -61,8 +61,11 @@ export class CrmController {
 
   @Get('customers/:id')
   @ApiOperation({ summary: 'Get customer by ID' })
-  async findCustomerById(@Param('id', ParseUUIDPipe) id: string) {
-    return this.customerService.findById(id);
+  async findCustomerById(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.customerService.findById(id, tenantId);
   }
 
   @Put('customers/:id')
@@ -70,15 +73,19 @@ export class CrmController {
   async updateCustomer(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: Partial<CreateCustomerDto>,
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.customerService.update(id, dto);
+    return this.customerService.update(id, tenantId, dto);
   }
 
   @Delete('customers/:id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Delete customer' })
-  async deleteCustomer(@Param('id', ParseUUIDPipe) id: string) {
-    await this.customerService.delete(id);
+  async deleteCustomer(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    await this.customerService.delete(id, tenantId);
   }
 
   @Get('segments')
@@ -110,8 +117,11 @@ export class CrmController {
 
   @Get('leads/:id')
   @ApiOperation({ summary: 'Get lead by ID' })
-  async findLeadById(@Param('id', ParseUUIDPipe) id: string) {
-    return this.leadService.findById(id);
+  async findLeadById(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.leadService.findById(id, tenantId);
   }
 
   @Put('leads/:id')
@@ -119,8 +129,9 @@ export class CrmController {
   async updateLead(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: Partial<CreateLeadDto>,
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.leadService.update(id, dto);
+    return this.leadService.update(id, tenantId, dto);
   }
 
   @Put('leads/:id/stage')
@@ -128,15 +139,19 @@ export class CrmController {
   async moveLeadStage(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: MoveLeadStageDto,
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.leadService.moveStage(id, dto);
+    return this.leadService.moveStage(id, tenantId, dto);
   }
 
   @Delete('leads/:id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Delete lead' })
-  async deleteLead(@Param('id', ParseUUIDPipe) id: string) {
-    await this.leadService.delete(id);
+  async deleteLead(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    await this.leadService.delete(id, tenantId);
   }
 
   @Get('pipeline')
@@ -192,20 +207,27 @@ export class CrmController {
   async updateTask(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: Partial<CreateTaskDto>,
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.taskService.update(id, dto);
+    return this.taskService.update(id, tenantId, dto);
   }
 
   @Put('tasks/:id/complete')
   @ApiOperation({ summary: 'Mark task as completed' })
-  async completeTask(@Param('id', ParseUUIDPipe) id: string) {
-    return this.taskService.complete(id);
+  async completeTask(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.taskService.complete(id, tenantId);
   }
 
   @Delete('tasks/:id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Delete task' })
-  async deleteTask(@Param('id', ParseUUIDPipe) id: string) {
-    await this.taskService.delete(id);
+  async deleteTask(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    await this.taskService.delete(id, tenantId);
   }
 }

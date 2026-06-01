@@ -50,8 +50,10 @@ export class RoleService {
     return { data, total };
   }
 
-  async findById(id: string): Promise<RoleEntity> {
-    const role = await this.roleRepository.findOne({ where: { id } });
+  async findById(id: string, tenantId?: string): Promise<RoleEntity> {
+    const where: any = { id };
+    if (tenantId) where.tenant_id = tenantId;
+    const role = await this.roleRepository.findOne({ where });
     if (!role) {
       throw new NotFoundException(`Role with ID "${id}" not found`);
     }
@@ -64,8 +66,8 @@ export class RoleService {
     });
   }
 
-  async update(id: string, updateRoleDto: UpdateRoleDto): Promise<RoleEntity> {
-    const role = await this.findById(id);
+  async update(id: string, updateRoleDto: UpdateRoleDto, tenantId?: string): Promise<RoleEntity> {
+    const role = await this.findById(id, tenantId);
 
     if (role.is_system) {
       throw new BadRequestException('System roles cannot be modified');
@@ -75,8 +77,8 @@ export class RoleService {
     return this.roleRepository.save(role);
   }
 
-  async delete(id: string): Promise<void> {
-    const role = await this.findById(id);
+  async delete(id: string, tenantId?: string): Promise<void> {
+    const role = await this.findById(id, tenantId);
 
     if (role.is_system) {
       throw new BadRequestException('System roles cannot be deleted');

@@ -16,9 +16,22 @@ import { JwtPayload } from './interfaces/jwt-payload.interface';
 import { Tokens } from './interfaces/tokens.interface';
 import { UserEntity } from '../users/entities/user.entity';
 
+export interface LoginResponse {
+  user: {
+    id: string;
+    email: string;
+    firstName: string;
+    lastName: string;
+    role: string;
+    tenantId: string;
+  };
+  tokens: Tokens;
+}
+
 @Injectable()
 export class AuthService {
   private readonly logger = new Logger(AuthService.name);
+  private readonly blacklistedTokens: Set<string> = new Set();
 
   constructor(
     private readonly jwtService: JwtService,
@@ -27,7 +40,7 @@ export class AuthService {
     private readonly tenantService: TenantService,
   ) {}
 
-  async register(registerDto: RegisterDto): Promise<Tokens> {
+  async register(registerDto: RegisterDto): Promise<LoginResponse> {
     const existingUser = await this.userService.findByEmail(registerDto.email);
     if (existingUser) {
       throw new ConflictException('User with this email already exists');
@@ -52,10 +65,21 @@ export class AuthService {
 
     await this.tenantService.update(tenant.id, {} as any);
 
-    return this.generateTokens(user);
+    const tokens = await this.generateTokens(user);
+    return {
+      user: {
+        id: user.id,
+        email: user.email,
+        firstName: user.first_name,
+        lastName: user.last_name,
+        role: user.role_id || 'user',
+        tenantId: user.tenant_id,
+      },
+      tokens,
+    };
   }
 
-  async login(loginDto: LoginDto): Promise<Tokens> {
+  async login(loginDto: LoginDto): Promise<LoginResponse> {
     const user = await this.validateUser(loginDto.email, loginDto.password);
     if (!user) {
       throw new UnauthorizedException('Invalid email or password');
@@ -63,7 +87,18 @@ export class AuthService {
 
     await this.userService.updateLastLogin(user.id, '0.0.0.0');
 
-    return this.generateTokens(user);
+    const tokens = await this.generateTokens(user);
+    return {
+      user: {
+        id: user.id,
+        email: user.email,
+        firstName: user.first_name,
+        lastName: user.last_name,
+        role: user.role_id || 'user',
+        tenantId: user.tenant_id,
+      },
+      tokens,
+    };
   }
 
   async validateUser(email: string, password: string): Promise<UserEntity | null> {
@@ -95,6 +130,10 @@ export class AuthService {
         secret: this.configService.get<string>('jwt.refreshSecret'),
       });
 
+      if (this.isTokenBlacklisted(refreshToken)) {
+        throw new UnauthorizedException('Token has been invalidated');
+      }
+
       const user = await this.userService.findById(payload.sub);
       if (!user || user.status !== 'active') {
         throw new UnauthorizedException('Invalid refresh token');
@@ -102,12 +141,22 @@ export class AuthService {
 
       return this.generateTokens(user);
     } catch (error) {
+      if (error instanceof UnauthorizedException) {
+        throw error;
+      }
       throw new UnauthorizedException('Invalid or expired refresh token');
     }
   }
 
-  async logout(userId: string): Promise<void> {
+  async logout(userId: string, token?: string): Promise<void> {
+    if (token) {
+      this.blacklistedTokens.add(token);
+    }
     this.logger.log(`User ${userId} logged out`);
+  }
+
+  isTokenBlacklisted(token: string): boolean {
+    return this.blacklistedTokens.has(token);
   }
 
   async forgotPassword(email: string): Promise<void> {
@@ -124,7 +173,7 @@ export class AuthService {
       },
     );
 
-    this.logger.log(`Password reset token generated for user ${user.id}: ${resetToken}`);
+    this.logger.log(`Password reset requested for user ${user.id}`);
   }
 
   async resetPassword(token: string, newPassword: string): Promise<void> {

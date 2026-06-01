@@ -59,8 +59,11 @@ export class HrController {
 
   @Get('employees/:id')
   @ApiOperation({ summary: 'Get employee by ID' })
-  async findEmployeeById(@Param('id', ParseUUIDPipe) id: string) {
-    return this.employeeService.findById(id);
+  async findEmployeeById(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.employeeService.findById(id, tenantId);
   }
 
   @Put('employees/:id')
@@ -68,15 +71,19 @@ export class HrController {
   async updateEmployee(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: Partial<CreateEmployeeDto>,
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.employeeService.update(id, dto);
+    return this.employeeService.update(id, tenantId, dto);
   }
 
   @Delete('employees/:id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Delete employee' })
-  async deleteEmployee(@Param('id', ParseUUIDPipe) id: string) {
-    await this.employeeService.delete(id);
+  async deleteEmployee(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    await this.employeeService.delete(id, tenantId);
   }
 
   // Department endpoints

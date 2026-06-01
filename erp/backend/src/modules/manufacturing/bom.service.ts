@@ -64,9 +64,11 @@ export class BomService {
     });
   }
 
-  async findById(id: string): Promise<BomEntity> {
+  async findById(id: string, tenantId?: string): Promise<BomEntity> {
+    const where: any = { id };
+    if (tenantId) where.tenant_id = tenantId;
     const bom = await this.bomRepository.findOne({
-      where: { id },
+      where,
       relations: ['components'],
     });
     if (!bom) {
@@ -75,8 +77,8 @@ export class BomService {
     return bom;
   }
 
-  async update(id: string, dto: Partial<CreateBomDto>): Promise<BomEntity> {
-    const bom = await this.findById(id);
+  async update(id: string, tenantId: string, dto: Partial<CreateBomDto>): Promise<BomEntity> {
+    const bom = await this.findById(id, tenantId);
     if (dto.name) bom.name = dto.name;
     if (dto.version) bom.version = dto.version;
     if (dto.labor_cost !== undefined) bom.labor_cost = dto.labor_cost;
@@ -86,8 +88,8 @@ export class BomService {
     return this.bomRepository.save(bom);
   }
 
-  async delete(id: string): Promise<void> {
-    const bom = await this.findById(id);
+  async delete(id: string, tenantId: string): Promise<void> {
+    const bom = await this.findById(id, tenantId);
     await this.bomRepository.softRemove(bom);
   }
 

@@ -83,8 +83,11 @@ export class ProductsController {
 
   @Get(':id')
   @ApiOperation({ summary: 'Get product by ID' })
-  async findById(@Param('id', ParseUUIDPipe) id: string) {
-    return this.productsService.findById(id);
+  async findById(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    return this.productsService.findById(id, tenantId);
   }
 
   @Put(':id')
@@ -92,14 +95,18 @@ export class ProductsController {
   async update(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() dto: UpdateProductDto,
+    @CurrentTenant() tenantId: string,
   ) {
-    return this.productsService.update(id, dto);
+    return this.productsService.update(id, dto, tenantId);
   }
 
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Delete product' })
-  async delete(@Param('id', ParseUUIDPipe) id: string) {
-    await this.productsService.delete(id);
+  async delete(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentTenant() tenantId: string,
+  ) {
+    await this.productsService.delete(id, tenantId);
   }
 }

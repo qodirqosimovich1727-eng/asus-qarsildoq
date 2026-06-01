@@ -55,9 +55,9 @@ export class CustomerService {
     return { data, total };
   }
 
-  async findById(id: string): Promise<CustomerEntity> {
+  async findById(id: string, tenantId: string): Promise<CustomerEntity> {
     const customer = await this.customerRepository.findOne({
-      where: { id },
+      where: { id, tenant_id: tenantId },
       relations: ['interactions'],
     });
     if (!customer) {
@@ -66,14 +66,14 @@ export class CustomerService {
     return customer;
   }
 
-  async update(id: string, dto: Partial<CreateCustomerDto>): Promise<CustomerEntity> {
-    const customer = await this.findById(id);
+  async update(id: string, tenantId: string, dto: Partial<CreateCustomerDto>): Promise<CustomerEntity> {
+    const customer = await this.findById(id, tenantId);
     Object.assign(customer, dto);
     return this.customerRepository.save(customer);
   }
 
-  async delete(id: string): Promise<void> {
-    const customer = await this.findById(id);
+  async delete(id: string, tenantId: string): Promise<void> {
+    const customer = await this.findById(id, tenantId);
     await this.customerRepository.softRemove(customer);
   }
 
@@ -99,9 +99,10 @@ export class CustomerService {
 
   async updatePurchaseStats(
     id: string,
+    tenantId: string,
     amount: number,
   ): Promise<void> {
-    const customer = await this.findById(id);
+    const customer = await this.findById(id, tenantId);
     customer.total_purchases = Number(customer.total_purchases) + amount;
     customer.total_orders = customer.total_orders + 1;
     customer.last_purchase_date = new Date();

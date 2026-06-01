@@ -65,16 +65,16 @@ export class FileService {
     return this.fileRepository.save(fileEntity);
   }
 
-  async download(id: string): Promise<{ stream: Readable; file: FileEntity }> {
-    const file = await this.findById(id);
+  async download(id: string, tenantId: string): Promise<{ stream: Readable; file: FileEntity }> {
+    const file = await this.findById(id, tenantId);
 
     const stream = await this.minioClient.getObject(file.bucket, file.path);
 
     return { stream: stream as Readable, file };
   }
 
-  async generatePresignedUrl(id: string, expirySeconds = 3600): Promise<string> {
-    const file = await this.findById(id);
+  async generatePresignedUrl(id: string, tenantId: string, expirySeconds = 3600): Promise<string> {
+    const file = await this.findById(id, tenantId);
 
     return this.minioClient.presignedGetObject(
       file.bucket,
@@ -83,8 +83,10 @@ export class FileService {
     );
   }
 
-  async findById(id: string): Promise<FileEntity> {
-    const file = await this.fileRepository.findOne({ where: { id } });
+  async findById(id: string, tenantId: string): Promise<FileEntity> {
+    const file = await this.fileRepository.findOne({
+      where: { id, tenant_id: tenantId },
+    });
     if (!file) {
       throw new NotFoundException(`File with ID "${id}" not found`);
     }
@@ -98,8 +100,8 @@ export class FileService {
     });
   }
 
-  async delete(id: string): Promise<void> {
-    const file = await this.findById(id);
+  async delete(id: string, tenantId: string): Promise<void> {
+    const file = await this.findById(id, tenantId);
 
     await this.minioClient.removeObject(file.bucket, file.path);
     await this.fileRepository.remove(file);
