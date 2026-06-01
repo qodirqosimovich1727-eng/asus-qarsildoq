@@ -2,7 +2,7 @@
   "id": "FEAT-005",
   "type": "feat",
   "description": "Create the shared types library, database migration files, seed data, and comprehensive test suite for core modules. Also create the project README with complete setup and contribution documentation.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create erp/shared/src/types/ with all shared TypeScript interfaces and enums: user.types.ts, tenant.types.ts, product.types.ts, warehouse.types.ts, order.types.ts, finance.types.ts, crm.types.ts, common.types.ts (pagination, filters, API responses)",
     "Create erp/shared/src/constants/ with: roles.ts (default roles and permissions), statuses.ts (order/payment/production statuses), currencies.ts, units.ts, error-codes.ts",
