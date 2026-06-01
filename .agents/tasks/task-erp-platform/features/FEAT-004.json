@@ -2,7 +2,7 @@
   "id": "FEAT-004",
   "type": "feat",
   "description": "Implement the Next.js 14 frontend application with complete UI structure: app shell with sidebar navigation, authentication pages, dashboard, and all module pages with responsive layouts, dark/light mode, and role-based rendering.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create erp/frontend/src/app/layout.tsx (root layout with providers: ThemeProvider, AuthProvider, QueryClientProvider, ToastProvider)",
     "Create erp/frontend/src/app/page.tsx (landing/redirect to dashboard)",

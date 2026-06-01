@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #ffffff;
+    --foreground: #0f172a;
+    --card: #ffffff;
+    --card-foreground: #0f172a;
+    --border: #e2e8f0;
+    --input: #e2e8f0;
+    --ring: #3b82f6;
+    --muted: #f1f5f9;
+    --muted-foreground: #64748b;
+    --toast-bg: #ffffff;
+    --toast-color: #0f172a;
+    --sidebar-width: 16rem;
+    --sidebar-collapsed-width: 4.5rem;
+    --topbar-height: 4rem;
+  }
+
+  .dark {
+    --background: #0f172a;
+    --foreground: #f8fafc;
+    --card: #1e293b;
+    --card-foreground: #f8fafc;
+    --border: #334155;
+    --input: #334155;
+    --ring: #60a5fa;
+    --muted: #1e293b;
+    --muted-foreground: #94a3b8;
+    --toast-bg: #1e293b;
+    --toast-color: #f8fafc;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-600 text-white px-4 py-2 rounded-lg font-medium
+      hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2
+      disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary-100 text-secondary-700 px-4 py-2 rounded-lg font-medium
+      hover:bg-secondary-200 focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:ring-offset-2
+      disabled:opacity-50 disabled:cursor-not-allowed transition-colors
+      dark:bg-secondary-700 dark:text-secondary-200 dark:hover:bg-secondary-600;
+  }
+
+  .btn-danger {
+    @apply bg-danger-600 text-white px-4 py-2 rounded-lg font-medium
+      hover:bg-danger-700 focus:outline-none focus:ring-2 focus:ring-danger-500 focus:ring-offset-2
+      disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+  }
+
+  .btn-ghost {
+    @apply text-secondary-600 px-4 py-2 rounded-lg font-medium
+      hover:bg-secondary-100 focus:outline-none focus:ring-2 focus:ring-secondary-500
+      disabled:opacity-50 disabled:cursor-not-allowed transition-colors
+      dark:text-secondary-300 dark:hover:bg-secondary-800;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2 border rounded-lg bg-white text-secondary-900
+      placeholder:text-secondary-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500
+      disabled:opacity-50 disabled:bg-secondary-50 transition-colors
+      dark:bg-secondary-800 dark:text-secondary-100 dark:border-secondary-600
+      dark:placeholder:text-secondary-500 dark:focus:border-primary-400;
+  }
+
+  .card {
+    @apply bg-white rounded-xl border shadow-card p-6
+      dark:bg-secondary-800 dark:border-secondary-700;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors
+      text-secondary-600 hover:text-secondary-900 hover:bg-secondary-100
+      dark:text-secondary-400 dark:hover:text-secondary-100 dark:hover:bg-secondary-800;
+  }
+
+  .sidebar-link-active {
+    @apply bg-primary-50 text-primary-700 hover:bg-primary-100
+      dark:bg-primary-900/20 dark:text-primary-400 dark:hover:bg-primary-900/30;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted-foreground) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--muted-foreground);
+    border-radius: 3px;
+  }
+
+  .pos-terminal {
+    height: 100vh;
+    overflow: hidden;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  .receipt {
+    width: 80mm;
+    margin: 0 auto;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .receipt-header {
+    text-align: center;
+    border-bottom: 1px dashed #000;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+  }
+
+  .receipt-footer {
+    text-align: center;
+    border-top: 1px dashed #000;
+    padding-top: 8px;
+    margin-top: 8px;
+  }
+}
