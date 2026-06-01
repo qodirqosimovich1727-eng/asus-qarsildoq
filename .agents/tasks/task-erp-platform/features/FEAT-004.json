@@ -1,0 +1,48 @@
+{
+  "id": "FEAT-004",
+  "type": "feat",
+  "description": "Implement the Next.js 14 frontend application with complete UI structure: app shell with sidebar navigation, authentication pages, dashboard, and all module pages with responsive layouts, dark/light mode, and role-based rendering.",
+  "status": "completed",
+  "steps": [
+    "Create erp/frontend/src/app/layout.tsx (root layout with providers: ThemeProvider, AuthProvider, QueryClientProvider, ToastProvider)",
+    "Create erp/frontend/src/app/page.tsx (landing/redirect to dashboard)",
+    "Create erp/frontend/src/app/(auth)/login/page.tsx, register/page.tsx, forgot-password/page.tsx with form validation",
+    "Create erp/frontend/src/app/(dashboard)/layout.tsx with sidebar navigation, top bar (user menu, notifications, tenant switcher), and responsive shell",
+    "Create erp/frontend/src/app/(dashboard)/page.tsx - main dashboard with KPI cards, charts, recent activity, alerts",
+    "Create erp/frontend/src/app/(dashboard)/warehouse/ pages: page.tsx (warehouse list), [id]/page.tsx (warehouse detail), stock/page.tsx (stock levels), movements/page.tsx (inventory movements)",
+    "Create erp/frontend/src/app/(dashboard)/products/ pages: page.tsx (product catalog grid/list), [id]/page.tsx (product detail/edit), new/page.tsx (create product)",
+    "Create erp/frontend/src/app/(dashboard)/pos/ pages: page.tsx (POS terminal interface with product grid, cart, payment), shifts/page.tsx, sales/page.tsx (sales history), returns/page.tsx",
+    "Create erp/frontend/src/app/(dashboard)/crm/ pages: customers/page.tsx, customers/[id]/page.tsx, leads/page.tsx, pipeline/page.tsx (kanban board), tasks/page.tsx",
+    "Create erp/frontend/src/app/(dashboard)/purchasing/ pages: suppliers/page.tsx, orders/page.tsx, orders/new/page.tsx, orders/[id]/page.tsx",
+    "Create erp/frontend/src/app/(dashboard)/finance/ pages: page.tsx (cash flow dashboard), accounts/page.tsx, transactions/page.tsx, debts/page.tsx, reports/page.tsx",
+    "Create erp/frontend/src/app/(dashboard)/manufacturing/ pages: bom/page.tsx, orders/page.tsx, stages/page.tsx",
+    "Create erp/frontend/src/app/(dashboard)/hr/ pages: employees/page.tsx, attendance/page.tsx, payroll/page.tsx, departments/page.tsx",
+    "Create erp/frontend/src/app/(dashboard)/analytics/ pages: page.tsx (BI dashboard), reports/page.tsx, forecasts/page.tsx",
+    "Create erp/frontend/src/app/(dashboard)/settings/ pages: page.tsx, profile/page.tsx, company/page.tsx, billing/page.tsx, integrations/page.tsx, roles/page.tsx",
+    "Create erp/frontend/src/app/admin/ pages (super admin): page.tsx, tenants/page.tsx, plans/page.tsx, billing/page.tsx, audit/page.tsx, monitoring/page.tsx",
+    "Create erp/frontend/src/components/ shared UI components: Sidebar.tsx, TopBar.tsx, DataTable.tsx, Modal.tsx, Card.tsx, Chart.tsx, KPICard.tsx, FormField.tsx, SearchInput.tsx, Pagination.tsx, Badge.tsx, Avatar.tsx, LoadingSpinner.tsx, EmptyState.tsx, ConfirmDialog.tsx",
+    "Create erp/frontend/src/components/pos/ POS-specific components: ProductGrid.tsx, Cart.tsx, PaymentModal.tsx, ReceiptPreview.tsx, NumPad.tsx",
+    "Create erp/frontend/src/lib/ utilities: api.ts (axios instance with interceptors), auth.ts (token management), hooks/ (useAuth, useTenant, usePermissions, useDebounce, usePagination), providers/ (AuthProvider, ThemeProvider, TenantProvider), types/ (all TypeScript interfaces matching backend DTOs)",
+    "Create erp/frontend/src/styles/ with globals.css (Tailwind base + custom properties for theming), and theme configuration for dark/light mode"
+  ],
+  "acceptance_criteria": [
+    "Frontend has complete page structure for all ERP modules with proper Next.js App Router conventions",
+    "Authentication flow is complete with login, register, and password reset pages",
+    "Dashboard layout has responsive sidebar that collapses on mobile",
+    "POS interface has a dedicated full-screen layout optimized for touch/tablet use",
+    "All pages use proper TypeScript types matching backend DTOs",
+    "Dark/light mode toggle works via ThemeProvider with CSS custom properties",
+    "Role-based rendering hides/shows navigation items and page sections based on user permissions",
+    "Super admin panel has separate layout with tenant management capabilities",
+    "Shared components (DataTable, Modal, Chart, etc.) are reusable with proper prop typing",
+    "API client handles token refresh, error responses, and loading states"
+  ],
+  "verification": [
+    "Verify all page.tsx files exist in correct route directories",
+    "Verify components export properly typed React components",
+    "Verify layout.tsx files wrap children with proper providers",
+    "Verify lib/api.ts has interceptors for auth token injection and refresh"
+  ],
+  "blocked_reason": null,
+  "findings": "All 104 source files created (56 pages, 19 components, 20 lib files, 3 providers, plus layouts and styles). Used /dashboard/ path prefix for all main app routes. Node.js runtime has a proxy-bootstrap issue preventing tsc/node execution but file structure verified via grep. Environment is INTEGRATIONS_ONLY so no npm install or build possible. Auth flow redirects unauthenticated users from (dashboard) to /login. POS terminal uses full-screen layout with product grid and cart. Dark/light mode via class strategy on html element."
+}

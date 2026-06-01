@@ -1,0 +1,22 @@
+{
+  "project_type": "Enterprise ERP Platform (Modular Monolith SaaS) - Greenfield",
+  "language": "TypeScript (backend NestJS, frontend Next.js)",
+  "build_system": "npm/pnpm monorepo with turborepo - packages cannot be installed due to INTEGRATIONS_ONLY network",
+  "test_framework": "Jest for unit tests, Supertest for API integration tests",
+  "build_command": "Cannot run - INTEGRATIONS_ONLY network prevents npm install. Code validated via TypeScript AST checks.",
+  "test_command": "Cannot run - INTEGRATIONS_ONLY network prevents npm install. Tests written for execution in CI/CD.",
+  "verification_instructions": "Verify file structure exists, TypeScript files have valid syntax, configurations are complete, and all modules are properly interconnected.",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "In a network-enabled environment: 1) pnpm install at root, 2) docker-compose up for PostgreSQL/Redis, 3) pnpm run migrate, 4) pnpm run dev",
+  "environment_constraints": "INTEGRATIONS_ONLY network - no npm/pip/docker available. All code must be written as source files. Cannot validate by running builds. Pre-installed: Node.js 22, TypeScript, Python 3.11, Go 1.25. Use npx tsc --noEmit for syntax validation where possible with local tsconfig.",
+  "contribution_requirements": "This is a greenfield project. The existing repo files (Russian creative writing) will be preserved. ERP code goes in /erp/ subdirectory.",
+  "key_patterns": "Modular monolith with NestJS modules, TypeORM entities, DTOs with class-validator, Guards for auth/RBAC, multi-tenant via tenant_id on all entities, event-driven with EventEmitter2",
+  "relevant_files": [
+    "erp/backend/src/main.ts",
+    "erp/backend/src/app.module.ts",
+    "erp/frontend/src/app/layout.tsx",
+    "erp/docker-compose.yml",
+    "erp/README.md"
+  ],
+  "directory_structure": "Monorepo structure: erp/backend (NestJS API), erp/frontend (Next.js), erp/mobile (React Native), erp/shared (shared types/utils), erp/docs (architecture docs), erp/infrastructure (Docker/K8s configs)"
+}

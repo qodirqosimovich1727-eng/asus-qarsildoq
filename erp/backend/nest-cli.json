@@ -1,0 +1,25 @@
+{
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "webpack": false,
+    "tsConfigPath": "tsconfig.json",
+    "assets": [
+      {
+        "include": "**/*.hbs",
+        "outDir": "dist",
+        "watchAssets": true
+      },
+      {
+        "include": "i18n/**/*",
+        "outDir": "dist",
+        "watchAssets": true
+      }
+    ]
+  },
+  "generateOptions": {
+    "spec": true,
+    "flat": false
+  }
+}

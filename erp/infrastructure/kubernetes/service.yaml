@@ -1,0 +1,78 @@
+# =============================================================================
+# ERP Platform - Kubernetes Services
+# =============================================================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: erp-backend-svc
+  namespace: erp-platform
+  labels:
+    app: erp-platform
+    component: backend
+spec:
+  type: ClusterIP
+  selector:
+    app: erp-platform
+    component: backend
+  ports:
+    - name: http
+      protocol: TCP
+      port: 3000
+      targetPort: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: erp-frontend-svc
+  namespace: erp-platform
+  labels:
+    app: erp-platform
+    component: frontend
+spec:
+  type: ClusterIP
+  selector:
+    app: erp-platform
+    component: frontend
+  ports:
+    - name: http
+      protocol: TCP
+      port: 3001
+      targetPort: 3001
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: erp-postgres-svc
+  namespace: erp-platform
+  labels:
+    app: erp-platform
+    component: postgres
+spec:
+  type: ClusterIP
+  selector:
+    app: erp-platform
+    component: postgres
+  ports:
+    - name: postgres
+      protocol: TCP
+      port: 5432
+      targetPort: 5432
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: erp-redis-svc
+  namespace: erp-platform
+  labels:
+    app: erp-platform
+    component: redis
+spec:
+  type: ClusterIP
+  selector:
+    app: erp-platform
+    component: redis
+  ports:
+    - name: redis
+      protocol: TCP
+      port: 6379
+      targetPort: 6379
