@@ -1,0 +1,7 @@
+{
+  "task_id": "task-erp-platform",
+  "task_description": "Build a complete enterprise-grade cloud-based ERP platform (similar to MoySklad) with modular monolith architecture. Includes WMS, POS, CRM, Purchasing, Finance, Manufacturing, HR, Analytics, and Super Admin modules. Tech stack: NestJS backend, Next.js frontend, PostgreSQL, Redis, Docker/K8s. Multi-tenant SaaS with RBAC, event-driven architecture, and marketplace integrations.",
+  "status": "in_progress",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004", "FEAT-005"],
+  "blocked_reason": null
+}

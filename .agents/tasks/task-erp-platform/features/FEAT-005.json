@@ -1,0 +1,35 @@
+{
+  "id": "FEAT-005",
+  "type": "feat",
+  "description": "Create the shared types library, database migration files, seed data, and comprehensive test suite for core modules. Also create the project README with complete setup and contribution documentation.",
+  "status": "pending",
+  "steps": [
+    "Create erp/shared/src/types/ with all shared TypeScript interfaces and enums: user.types.ts, tenant.types.ts, product.types.ts, warehouse.types.ts, order.types.ts, finance.types.ts, crm.types.ts, common.types.ts (pagination, filters, API responses)",
+    "Create erp/shared/src/constants/ with: roles.ts (default roles and permissions), statuses.ts (order/payment/production statuses), currencies.ts, units.ts, error-codes.ts",
+    "Create erp/shared/src/utils/ with: validation.ts (shared validators), formatting.ts (currency, date, number formatters), calculations.ts (tax, discount, inventory formulas)",
+    "Create erp/backend/src/database/migrations/ with TypeORM migration files: 001-create-tenants.ts, 002-create-users-roles.ts, 003-create-products-categories.ts, 004-create-warehouses-stock.ts, 005-create-sales-pos.ts, 006-create-customers-crm.ts, 007-create-suppliers-purchasing.ts, 008-create-finance-accounts.ts, 009-create-manufacturing.ts, 010-create-hr.ts, 011-create-audit-notifications.ts",
+    "Create erp/backend/src/database/seeds/ with: tenant.seed.ts, admin-user.seed.ts, roles-permissions.seed.ts, demo-data.seed.ts (sample products, customers, warehouses for demo)",
+    "Create erp/backend/test/ with integration tests: auth.e2e-spec.ts (login, register, token refresh), products.e2e-spec.ts (CRUD operations), warehouse.e2e-spec.ts (stock movements), sales.e2e-spec.ts (POS operations)",
+    "Create erp/backend/test/unit/ with unit tests: auth.service.spec.ts, product.service.spec.ts, stock.service.spec.ts, finance.service.spec.ts",
+    "Create erp/README.md with comprehensive documentation: project overview, architecture summary, tech stack, prerequisites, setup instructions, development workflow, module descriptions, API documentation links, deployment guide, contributing guidelines, license",
+    "Create erp/backend/src/database/typeorm.config.ts with DataSource configuration for migrations CLI"
+  ],
+  "acceptance_criteria": [
+    "Shared types library defines interfaces for all entities and DTOs used across frontend and backend",
+    "Constants define all enums and static values used throughout the application",
+    "Migration files create all tables in correct order respecting foreign key dependencies",
+    "Seed data creates a working demo tenant with admin user, sample products, and warehouses",
+    "E2E tests cover authentication flow, product CRUD, stock management, and sales processing",
+    "Unit tests mock dependencies and test business logic in isolation",
+    "README provides clear setup instructions that a developer can follow from zero to running app",
+    "TypeORM DataSource config enables running migrations via CLI"
+  ],
+  "verification": [
+    "Verify migration files are numbered sequentially and reference correct table/column names",
+    "Verify test files import correct modules and use proper Jest patterns",
+    "Verify shared types are consistent with backend entity definitions",
+    "Verify README includes all sections needed for onboarding a new developer"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

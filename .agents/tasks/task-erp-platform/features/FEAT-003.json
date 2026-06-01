@@ -1,0 +1,40 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Implement all business domain modules: Warehouse/WMS, Products/Inventory, POS/Retail, CRM, Purchasing, Finance, Manufacturing, and HR. Each module follows the established NestJS module pattern with entities, services, controllers, and DTOs.",
+  "status": "pending",
+  "steps": [
+    "Create erp/backend/src/modules/products/ with: product.entity.ts (id, tenant_id, name, sku, barcode, description, category_id, unit, price, cost_price, tax_rate, images, attributes JSONB, is_active, min_stock, max_stock), product-category.entity.ts, product-variant.entity.ts, product.module.ts, product.service.ts, product.controller.ts, dto/create-product.dto.ts, dto/update-product.dto.ts, dto/product-filter.dto.ts",
+    "Create erp/backend/src/modules/warehouse/ with: warehouse.entity.ts (id, tenant_id, name, address, type, is_default, manager_id), stock.entity.ts (id, tenant_id, product_id, warehouse_id, quantity, reserved_quantity, batch_number, serial_number, expiry_date), inventory-movement.entity.ts (id, tenant_id, type [in/out/transfer], product_id, from_warehouse_id, to_warehouse_id, quantity, reason, reference_id, reference_type), warehouse.module.ts, warehouse.service.ts, stock.service.ts, inventory.service.ts, warehouse.controller.ts, stock.controller.ts",
+    "Create erp/backend/src/modules/pos/ with: pos-terminal.entity.ts, pos-session.entity.ts (shift open/close, cash counts), sale.entity.ts (id, tenant_id, terminal_id, cashier_id, customer_id, items, subtotal, discount, tax, total, payment_method, status, receipt_number), sale-item.entity.ts, sale-return.entity.ts, pos.module.ts, pos.service.ts, sale.service.ts, pos.controller.ts, sale.controller.ts, dto/ (open-shift, close-shift, create-sale, process-return)",
+    "Create erp/backend/src/modules/crm/ with: customer.entity.ts (id, tenant_id, name, email, phone, address, segment, loyalty_points, total_purchases, last_purchase_date, tags, notes), customer-interaction.entity.ts, lead.entity.ts (status, source, assigned_to, pipeline_stage), task.entity.ts (assignee, due_date, related_to), crm.module.ts, customer.service.ts, lead.service.ts, crm.controller.ts, dto/",
+    "Create erp/backend/src/modules/purchasing/ with: supplier.entity.ts (id, tenant_id, name, contact, email, phone, address, payment_terms, debt_amount), purchase-order.entity.ts (id, tenant_id, supplier_id, items, status [draft/sent/received/cancelled], total, expected_date), purchase-order-item.entity.ts, supplier-payment.entity.ts, purchasing.module.ts, purchasing.service.ts, supplier.service.ts, purchasing.controller.ts, dto/",
+    "Create erp/backend/src/modules/finance/ with: account.entity.ts (id, tenant_id, name, type [cash/bank/card], balance, currency), transaction.entity.ts (id, tenant_id, account_id, type [income/expense/transfer], amount, category, description, reference_type, reference_id, date), debt.entity.ts (counterparty, type [receivable/payable], amount, due_date, status), tax-report.entity.ts, finance.module.ts, account.service.ts, transaction.service.ts, debt.service.ts, finance.controller.ts, reports.service.ts, dto/",
+    "Create erp/backend/src/modules/manufacturing/ with: bom.entity.ts (bill of materials: product_id, components JSONB, labor_cost, overhead), production-order.entity.ts (id, tenant_id, bom_id, quantity, status [planned/in_progress/completed], start_date, end_date, actual_cost), production-stage.entity.ts, manufacturing.module.ts, manufacturing.service.ts, production.controller.ts, dto/",
+    "Create erp/backend/src/modules/hr/ with: employee.entity.ts (id, tenant_id, user_id, department, position, hire_date, salary, schedule), attendance.entity.ts (employee_id, date, check_in, check_out, status), payroll.entity.ts (employee_id, period, base_salary, bonuses, deductions, net_pay, status), department.entity.ts, hr.module.ts, employee.service.ts, attendance.service.ts, payroll.service.ts, hr.controller.ts, dto/",
+    "Create erp/backend/src/modules/analytics/ with: analytics.module.ts, dashboard.service.ts (KPI calculations, sales summaries, inventory alerts), reports.service.ts (generate PDF/Excel reports), forecast.service.ts (basic sales forecasting with moving averages), analytics.controller.ts",
+    "Create erp/backend/src/modules/integrations/ with: integrations.module.ts, marketplace/ (uzum.service.ts, wildberries.service.ts, ozon.service.ts), payment/ (click.service.ts, payme.service.ts), telegram/ (telegram-bot.service.ts, telegram-store.service.ts), integrations.controller.ts",
+    "Update erp/backend/src/app.module.ts to import all new feature modules with proper ordering and dependencies"
+  ],
+  "acceptance_criteria": [
+    "Each business module has complete entity definitions with proper TypeORM decorators and relations",
+    "Each module has a service layer with CRUD operations plus domain-specific business logic",
+    "Each module has a controller with properly decorated REST endpoints following RESTful conventions",
+    "All DTOs have class-validator decorators for input validation",
+    "Warehouse module supports multi-warehouse stock tracking, transfers, and serial number management",
+    "POS module supports shift management, sales processing, returns, and receipt generation",
+    "CRM module supports customer management, loyalty points, leads, and sales pipeline",
+    "Finance module supports multi-currency transactions, debt tracking, and P&L reporting",
+    "Manufacturing module supports BOM, production orders, and cost calculations",
+    "HR module supports attendance tracking, payroll calculation, and department management",
+    "All entities include tenant_id for multi-tenant isolation"
+  ],
+  "verification": [
+    "Verify all module files exist and follow NestJS module structure",
+    "Verify all entities have proper TypeORM decorators (@Entity, @Column, @ManyToOne, etc.)",
+    "Verify app.module.ts imports all feature modules",
+    "Count total entities created - should be 40+ across all modules"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

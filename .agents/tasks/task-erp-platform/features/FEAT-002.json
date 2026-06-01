@@ -1,0 +1,38 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Implement the NestJS backend core: application bootstrap, multi-tenant infrastructure, authentication/authorization system, database connection with TypeORM entities for core tables, and the shared module foundations that all feature modules depend on.",
+  "status": "pending",
+  "steps": [
+    "Create erp/backend/src/main.ts with NestJS bootstrap, global pipes, filters, interceptors, Swagger setup, CORS, helmet security",
+    "Create erp/backend/src/app.module.ts importing all feature modules with dynamic module configuration",
+    "Create erp/backend/src/config/ with configuration module: database.config.ts, redis.config.ts, jwt.config.ts, app.config.ts using @nestjs/config with validation",
+    "Create erp/backend/src/database/ with TypeORM configuration, migration scripts runner, base entity (id, tenant_id, created_at, updated_at, deleted_at, created_by, updated_by), and database module",
+    "Create erp/backend/src/common/ with: base.entity.ts, dto/pagination.dto.ts, filters/http-exception.filter.ts, filters/all-exceptions.filter.ts, interceptors/transform.interceptor.ts, interceptors/logging.interceptor.ts, interceptors/timeout.interceptor.ts, pipes/validation.pipe.ts, decorators/current-user.decorator.ts, decorators/tenant.decorator.ts, decorators/roles.decorator.ts, guards/jwt-auth.guard.ts, guards/roles.guard.ts, guards/tenant.guard.ts",
+    "Create erp/backend/src/modules/tenant/ with: tenant.entity.ts (id, name, slug, plan, status, settings, limits), tenant.module.ts, tenant.service.ts, tenant.controller.ts, tenant.guard.ts (tenant resolution via header/subdomain), dto/create-tenant.dto.ts, dto/update-tenant.dto.ts",
+    "Create erp/backend/src/modules/auth/ with: auth.module.ts, auth.service.ts, auth.controller.ts (login, register, refresh, logout, forgot-password, reset-password), strategies/jwt.strategy.ts, strategies/local.strategy.ts, dto/login.dto.ts, dto/register.dto.ts, dto/refresh-token.dto.ts, guards/jwt-auth.guard.ts, interfaces/jwt-payload.interface.ts",
+    "Create erp/backend/src/modules/users/ with: user.entity.ts (id, tenant_id, email, password_hash, first_name, last_name, phone, role_id, status, last_login, device_info), user.module.ts, user.service.ts, user.controller.ts, dto/create-user.dto.ts, dto/update-user.dto.ts",
+    "Create erp/backend/src/modules/roles/ with: role.entity.ts (id, tenant_id, name, permissions JSONB, is_system), permission.entity.ts (resource, action, conditions), role.module.ts, role.service.ts, role.controller.ts",
+    "Create erp/backend/src/modules/audit/ with: audit-log.entity.ts (id, tenant_id, user_id, action, resource, resource_id, old_value, new_value, ip_address, user_agent, timestamp), audit.module.ts, audit.service.ts, audit.interceptor.ts",
+    "Create erp/backend/src/modules/notifications/ with: notification.entity.ts, notification.module.ts, notification.service.ts, notification.gateway.ts (WebSocket), channels/email.channel.ts, channels/sms.channel.ts, channels/telegram.channel.ts",
+    "Create erp/backend/src/modules/files/ with: file.entity.ts, file.module.ts, file.service.ts (MinIO/S3 integration), file.controller.ts for upload/download"
+  ],
+  "acceptance_criteria": [
+    "Backend entry point (main.ts) properly bootstraps NestJS with all middleware and global configurations",
+    "Multi-tenant system resolves tenant from request headers/subdomain and injects tenant context",
+    "Authentication module provides complete JWT flow: login, register, refresh, logout with bcrypt password hashing",
+    "RBAC system supports dynamic permissions per tenant with guard-based route protection",
+    "All entities extend BaseEntity with tenant_id, timestamps, soft delete, and audit fields",
+    "Audit logging interceptor captures all mutations with before/after values",
+    "WebSocket gateway provides real-time notification delivery",
+    "File service supports upload to object storage with tenant isolation"
+  ],
+  "verification": [
+    "Verify all TypeScript files have valid syntax by checking for proper imports, decorators, and class structures",
+    "Verify module dependency graph is consistent (all imported modules are defined)",
+    "Verify entity relations reference correct foreign keys",
+    "Verify all DTOs have proper class-validator decorators"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
