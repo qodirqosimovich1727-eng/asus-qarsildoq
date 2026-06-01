@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "feat",
   "description": "Implement the NestJS backend core: application bootstrap, multi-tenant infrastructure, authentication/authorization system, database connection with TypeORM entities for core tables, and the shared module foundations that all feature modules depend on.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create erp/backend/src/main.ts with NestJS bootstrap, global pipes, filters, interceptors, Swagger setup, CORS, helmet security",
     "Create erp/backend/src/app.module.ts importing all feature modules with dynamic module configuration",
